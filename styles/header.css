@@ -15,10 +15,10 @@ header .container{
 }
 
 #profile img{
-    width: 176px;
-    height: 176px;
-    border-radius: 50%;
-    object-fit: cover;
+   width: 176px;
+   height: 176px;
+   border-radius: 50%;
+   object-fit: cover;
 }
 
 #profile > div {
