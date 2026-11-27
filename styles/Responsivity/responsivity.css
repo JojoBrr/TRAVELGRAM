@@ -1,0 +1,179 @@
+/* ==========================================================
+   RESPONSIVIDADE | TRAVELGRAM
+   Abordagem: desktop-first (o design original e para desktop,
+   entao vamos "encolhendo" conforme a tela diminui).
+
+   Breakpoints usados:
+   1280px -> notebook pequeno
+   1024px -> tablet na horizontal
+    768px -> tablet na vertical
+    480px -> celular
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   NOTEBOOK PEQUENO (ate 1280px)
+   A galeria deixa de usar largura fixa (286px) e passa a ser
+   uma grid de 4 colunas que se ajusta ao espaco disponivel.
+   ---------------------------------------------------------- */
+@media (max-width: 1280px) {
+
+    main {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    main img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   TABLET NA HORIZONTAL (ate 1024px)
+   ---------------------------------------------------------- */
+@media (max-width: 1024px) {
+
+    .container {
+        padding-inline: 24px;
+    }
+
+    /* Galeria: 3 colunas */
+    main {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    /* Perfil: texto ocupa o espaco que sobrar */
+    #profile {
+        gap: 24px;
+    }
+
+    #profile img {
+        flex-shrink: 0;
+        width: 144px;
+        height: 144px;
+    }
+
+    #profile > div {
+        max-width: none;
+    }
+
+    #info {
+        width: 240px;
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   TABLET NA VERTICAL (ate 768px)
+   O perfil e as informacoes passam a ficar uma embaixo da outra.
+   ---------------------------------------------------------- */
+@media (max-width: 768px) {
+
+    header {
+        padding-block: 24px;
+    }
+
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    #profile {
+        width: 100%;
+    }
+
+    /* Informacoes (cidade, paises, fotos) viram uma linha */
+    #info {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+    }
+
+    nav ul {
+        gap: 16px;
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   CELULAR (ate 480px)
+   ---------------------------------------------------------- */
+@media (max-width: 480px) {
+
+    .container {
+        padding-inline: 16px;
+    }
+
+    /* NAV: logo em cima, menu embaixo ocupando toda a largura */
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 8px;
+        padding-block: 16px 8px;
+    }
+
+    nav ul {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* area de toque maior nos links do menu */
+    nav ul li a {
+        display: inline-block;
+        padding-block: 8px;
+    }
+
+    /* PERFIL: foto em cima, texto centralizado embaixo */
+    #profile {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+    }
+
+    #profile img {
+        width: 112px;
+        height: 112px;
+    }
+
+    #profile h1 {
+        font-size: 1.5rem;
+    }
+
+    #info {
+        justify-content: center;
+    }
+
+    /* GALERIA: 2 colunas com espacos menores */
+    main {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        padding-block: 16px;
+    }
+
+    /* FOOTER: itens um embaixo do outro */
+    footer {
+        flex-direction: column;
+        gap: 8px;
+        padding-block: 16px;
+        text-align: center;
+    }
+
+    /* o 1o item tinha margin-right: auto (empurrava os outros pra direita) */
+    footer span:nth-child(1) {
+        margin-right: 0;
+    }
+
+}
